@@ -266,6 +266,24 @@ export default function OrderDetails() {
                             </div>
                         ))}
                     </div>
+                    
+                    {/* Price breakdown (older orders only have the total) */}
+                    {order.subtotal != null && (
+                        <div className="px-5 py-4 border-t border-[#1e1e2e] space-y-2 text-sm text-gray-400">
+                            <div className="flex justify-between">
+                                <span>Subtotal</span>
+                                <span>{formatPrice(order.subtotal)}</span>
+                            </div>
+                            <div className="flex justify-between">
+                                <span>GST (18%)</span>
+                                <span>{formatPrice(order.gst)}</span>
+                            </div>
+                            <div className="flex justify-between">
+                                <span>Shipping</span>
+                                <span>{order.shippingFee ? formatPrice(order.shippingFee) : "FREE"}</span>
+                            </div>
+                        </div>
+                    )}
 
                     {/* Total */}
                     <div className="px-5 py-4 border-t border-[#1e1e2e] flex items-center justify-between">

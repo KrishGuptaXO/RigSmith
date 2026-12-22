@@ -43,7 +43,7 @@ export default function BillSummary({ total, gst, shipping, grandTotal }) {
             </div>
 
             <p className="text-gray-600 text-[11px] mt-1">
-                * All prices include applicable taxes. GST invoice will be sent after order confirmation.
+                * GST is added to the listed prices. This is a demo store: no invoice is issued.
             </p>
         </div>
     );

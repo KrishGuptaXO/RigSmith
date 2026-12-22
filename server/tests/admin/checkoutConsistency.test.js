@@ -100,7 +100,8 @@ describe("checkout stock consistency", () => {
         assert.equal(item.quantity, 2);
         assert.equal(item.customizations, "RTX upgrade");
         assert.deepEqual(item.components, [], "empty snapshot marks 'nothing deducted'");
-        assert.equal(created[0].totalAmount, 2000);
+        assert.equal(created[0].subtotal, 2000);
+        assert.equal(created[0].totalAmount, 3359); // 2000 + 360 GST + 999 shipping
     });
 
     test("a build in the cart does not consume a standalone part's stock", async () => {

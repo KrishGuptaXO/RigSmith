@@ -90,6 +90,13 @@ const OrderSchema = new mongoose.Schema(
             },
         },
 
+        // Price breakdown. Orders placed before these existed do not have them.
+        subtotal: { type: Number, min: 0 },
+        
+        gst: { type: Number, min: 0 },
+        
+        shippingFee: { type: Number, min: 0 },
+        
         totalAmount: {
             type: Number,
             required: true,

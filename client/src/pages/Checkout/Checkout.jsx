@@ -256,7 +256,7 @@ export default function Checkout() {
                 <div className="border-t border-[#1e1e2e] px-6 py-5">
                     <div className="flex items-center justify-between">
                         <span className="text-white font-bold text-xl">
-                            Total
+                            Subtotal
                         </span>
 
                         <div className="flex items-center gap-6">

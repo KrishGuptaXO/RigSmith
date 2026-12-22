@@ -6,6 +6,7 @@ import Inventory from "../models/Inventory.js";
 import Build from "../models/Build.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import { HttpError, handleError } from "../utils/helper.js";
+import { calculateTotals } from "../utils/pricing.js";
 
 const router = express.Router();
 
@@ -41,7 +42,7 @@ router.post("/", authMiddleware, async (req, res) => {
             }
 
             const orderItems = [];
-            let totalAmount = 0;
+            let subtotal = 0;
 
             // inventoryId -> { name, stock (as read), needed (summed over the WHOLE cart) }
             // The same part can appear in several cart lines (two builds sharing a GPU,
@@ -95,7 +96,7 @@ router.post("/", authMiddleware, async (req, res) => {
                         customizations: cartItem.customizations || "",
                     });
 
-                    totalAmount += inventoryItem.price * cartItem.quantity;
+                    subtotal += inventoryItem.price * cartItem.quantity;
                 }
 
                 if (cartItem.itemType === "build") {
@@ -125,7 +126,7 @@ router.post("/", authMiddleware, async (req, res) => {
                         components: [],
                     });
 
-                    totalAmount += build.price * cartItem.quantity;
+                    subtotal += build.price * cartItem.quantity;
                 }
             }
 
@@ -162,7 +163,7 @@ router.post("/", authMiddleware, async (req, res) => {
                     {
                         userId: req.user.userId,
                         items: orderItems,
-                        totalAmount,
+                        ...calculateTotals(subtotal),
                         shippingAddress,
                     },
                 ],
