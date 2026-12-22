@@ -6,7 +6,7 @@ import Inventory from "../models/Inventory.js";
 import Build from "../models/Build.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import { HttpError, handleError } from "../utils/helper.js";
-import { calculateTotals } from "../utils/pricing.js";
+import { calculateTotals, PICKUP_ADDRESS } from "../utils/pricing.js";
 
 const router = express.Router();
 
@@ -15,7 +15,8 @@ router.post("/", authMiddleware, async (req, res) => {
     const session = await mongoose.startSession();
 
     try {
-        const { shippingAddress } = req.body;
+        const isPickup = req.body?.deliveryMethod === "pickup";
+        const shippingAddress = isPickup ? PICKUP_ADDRESS : req.body?.shippingAddress;
 
         if (
             !shippingAddress?.name ||
@@ -163,7 +164,7 @@ router.post("/", authMiddleware, async (req, res) => {
                     {
                         userId: req.user.userId,
                         items: orderItems,
-                        ...calculateTotals(subtotal),
+                        ...calculateTotals(subtotal, isPickup),
                         shippingAddress,
                     },
                 ],

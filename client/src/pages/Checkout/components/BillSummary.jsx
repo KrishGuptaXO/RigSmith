@@ -1,10 +1,10 @@
 import { Receipt } from "lucide-react";
 
-export default function BillSummary({ total, gst, shipping, grandTotal }) {
+export default function BillSummary({ total, gst, shipping, grandTotal, isPickup }) {
     const rows = [
         { label: "Subtotal", value: total, muted: false },
         { label: "GST (18%)", value: gst, muted: true },
-        { label: "Shipping", value: shipping, muted: true, hint: shipping === 0 ? "Free on orders above ₹1L" : null },
+        { label: "Shipping", value: shipping, muted: true, hint: shipping === 0 ? (isPickup ? "Free for pickup" : "Free on orders above ₹1L") : null },
     ];
 
     return (

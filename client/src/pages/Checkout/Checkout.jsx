@@ -44,7 +44,8 @@ export default function Checkout() {
     const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
 
     const gst = Math.round(total * 0.18);
-    const shipping = total > 100000 ? 0 : 999;
+    const isPickup = delivery.method === "pickup";
+    const shipping = isPickup || total > 100000 ? 0 : 999;
     const grandTotal = total + gst + shipping;
 
     const handleDeliveryChange = (data) => {setDelivery(data);};
@@ -93,42 +94,19 @@ export default function Checkout() {
                     Authorization: `Bearer ${token}`,
                 },
                 body: JSON.stringify({
-                    shippingAddress: {
-                        name:
-                            delivery.method === "pickup"
-                                ? "Pickup"
-                                : delivery.address.name,
-
-                        phone:
-                            delivery.method === "pickup"
-                                ? "N/A"
-                                : delivery.address.phone,
-
-                        addressLine:
-                            delivery.method === "pickup"
-                                ? "Customer Pickup"
-                                : [
-                                    delivery.address.line1,
-                                    delivery.address.line2,
-                                ]
-                                    .filter(Boolean)
-                                    .join(", "),
-
-                        city:
-                            delivery.method === "pickup"
-                                ? "RigSmith Facility"
-                                : delivery.address.city,
-
-                        state:
-                            delivery.method === "pickup"
-                                ? "N/A"
-                                : delivery.address.state,
-
-                        postalCode:
-                            delivery.method === "pickup"
-                                ? "N/A"
-                                : delivery.address.pincode,
-                    },
+                    deliveryMethod: delivery.method,
+                    shippingAddress: isPickup
+                        ? undefined
+                        : {
+                            name: delivery.address.name,
+                            phone: delivery.address.phone,
+                            addressLine: [delivery.address.line1, delivery.address.line2]
+                                .filter(Boolean)
+                                .join(", "),
+                            city: delivery.address.city,
+                            state: delivery.address.state,
+                            postalCode: delivery.address.pincode,
+                        },
                 }),
             });
 
