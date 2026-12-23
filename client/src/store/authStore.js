@@ -48,6 +48,11 @@ const authStore = create (
                         },
                     });
 
+                    if (response.status === 401) {
+                        set({ token: null, user: null, isAuthenticated: false });
+                        return false;
+                    }
+
                     if (!response.ok) {
                         throw new Error("Session expired");
                     }
@@ -62,13 +67,6 @@ const authStore = create (
                     return true;
                 } catch (error) {
                     console.error("Session restore failed: ", error);
-
-                    set ({
-                        token: null,
-                        user: null,
-                        isAuthenticated: false,
-                    });
-
                     return false;
                 }
             },

@@ -125,13 +125,6 @@ export default function AuthForm ({isLogin, setIsLogin}) {
                 onChange={handleChange}
             />
 
-            {/* Forgot Password */}
-            {isLogin && (
-                <button className="mb-8 self-end text-sm text-cyan-400 hover:underline cursor-pointer">
-                    Forgot Password?
-                </button>
-            )}
-
             {error && (
                 <p className="mb-4 text-sm text-red-400">
                     {error}
@@ -156,7 +149,7 @@ export default function AuthForm ({isLogin, setIsLogin}) {
                     : "Already have an account?"
                 }
 
-                <button onClick={() => setIsLogin(!isLogin)} className="ml-2 font-medium text-cyan-400 hover:underline cursor-pointer">
+                <button onClick={() => setIsLogin(!isLogin)} className="ml-2 font-medium text-cyan-400 hover:underline cursor-pointer" type="button">
                     {isLogin ? "Sign Up!" : "Sign In!"}
                 </button>
             </p>

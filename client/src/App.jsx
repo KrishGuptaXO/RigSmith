@@ -25,23 +25,27 @@ function App(){
     (state) => state.fetchCart
   );
 
+  const token = authStore((state) => state.token);
+
+  // Check the saved session once, when the app starts.
   useEffect(() => {
     if (!hasHydrated) return;
 
-    const initializeApp = async () => {
-      const sessionRestored = await restoreSession();
+    restoreSession().finally(() => setLoading(false));
+  }, [hasHydrated, restoreSession]);
 
-      if (sessionRestored) {
-        await fetchWishlist();
-        await fetchCart();
-      }
+// Load or clear user data whenever someone logs in or out.
+  useEffect(() => {
+    if (!hasHydrated) return;
 
-      setLoading(false);
-    };
-
-    initializeApp();
-  }, [hasHydrated, restoreSession, fetchWishlist, fetchCart,]);
-
+    if (token) {
+      fetchWishlist();
+      fetchCart();
+    } else {
+      useCartStore.setState({ items: [] });
+      useWishlistStore.setState({ buildWishlist: [], inventoryWishlist: [] });
+    }
+  }, [hasHydrated, token, fetchWishlist, fetchCart]);
 
   return (
     <>
