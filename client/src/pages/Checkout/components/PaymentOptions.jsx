@@ -66,11 +66,11 @@ export default function PaymentOptions({ onPay, grandTotal }) {
                 className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-cyan-400 text-black font-bold text-sm hover:bg-cyan-300 transition-all duration-200 cursor-pointer hover:-translate-y-0.5 active:scale-95 mt-2"
             >
                 <CheckCircle2 size={18} />
-                Pay ₹{grandTotal.toLocaleString("en-IN")} via {paymentMethods.find((m) => m.id === selected)?.label}
+                Place demo order · ₹{grandTotal.toLocaleString("en-IN")}
             </button>
 
             <p className="text-gray-600 text-[11px] text-center">
-                🔒 Secured by 256-bit SSL encryption. Your payment info is never stored.
+                Demo store: no payment is taken and nothing will be shipped.
             </p>
         </div>
     );

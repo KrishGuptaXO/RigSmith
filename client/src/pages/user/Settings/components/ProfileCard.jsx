@@ -1,4 +1,4 @@
-import { Camera, Package, Heart, Wrench, ShieldCheck } from "lucide-react";
+import { Camera} from "lucide-react";
 import { useState } from "react";
 import Avatar from "../../../../data/Avatars";
 import AvatarModal from "./AvatarModal";
@@ -52,38 +52,6 @@ export default function ProfileCard() {
                 avatarId={avatar.id}
                 onSave={handleAvatarSave}
             />
-
-            <div className="my-6 border-t border-zinc-800" />
-
-            <div className="space-y-4 px-8">
-                <Stat icon={<Package size={18} />} title="Orders" value="12" />
-                <Stat icon={<Wrench size={18} />} title="Saved Builds" value="6" />
-                <Stat icon={<Heart size={18} />} title="Wishlist" value="3" />
-            </div>
-
-            <div className="my-6 border-t border-zinc-800" />
-
-            <div className="flex items-center gap-3 px-8 pb-8">
-                <ShieldCheck className="text-cyan-400" size={20} />
-
-                <div>
-                    <p className="text-sm text-zinc-400">Member Since:</p>
-                    <p className="text-white">July 2026</p>
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function Stat({ icon, title, value }) {
-    return (
-        <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3 text-zinc-400">
-                {icon}
-                <span>{title}</span>
-            </div>
-
-            <span className="font-semibold text-white">{value}</span>
         </div>
     );
 }

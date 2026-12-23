@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import SearchBar from './SearchBar';
 import Greetings from '../../common/Greetings';
 import useCartStore from '../../../store/useCartStore';
-import NotificationButton from './NotificationButton';
 import authStore from "../../../store/authStore";
 
 export default function Header({ showSearchBar = true, showGreeting = true }) {
@@ -22,16 +21,6 @@ export default function Header({ showSearchBar = true, showGreeting = true }) {
 
                 {/* Notification + Cart group — always present */}
                 <div className='flex items-center gap-3'>
-
-                    {/* Notifications */}
-                    <div className='relative'>
-                        
-                        <NotificationButton />
-                        
-                        <span className='absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-cyan-400 text-[11px] font-bold text-black'>
-                            2
-                        </span>
-                    </div>
 
                     {/* Cart — navigates to /cart */}
                     <div className='relative'>
