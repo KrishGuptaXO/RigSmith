@@ -1,27 +1,14 @@
 import Logo from "../../../assets/logos/SignInLogo.png"
 
 export default function WelcomePanel({isLogin}) {
-    return (
+    return (        
         <div className="
             relative hidden
             lg:flex flex-col justify-center items-center
             overflow-hidden
-            bg-gradient-to-br
-            from-[#0F172A]
-            via-[#132238]
-            to-[#102B45]
+            backdrop-blur-lg
             p-12
         ">
-            {/* Background Glow */}
-            <div className="
-                absolute
-                -left-24
-                top-20
-                h-72 w-72
-                rounded-full
-                bg-cyan-500/10
-                blur-3xl"
-            />
 
             <div className="
                 absolute
@@ -35,13 +22,14 @@ export default function WelcomePanel({isLogin}) {
 
             {/* Content */}
             <div className="relative z-10 flex flex-col items-center text-center">
-                
+
                 <img
                     src={Logo}
                     alt="RigSmith"
                     className="mb-3 h-75 w-75 object-contain select-none"
                     draggable={false}
                 />
+                
 
                 <h1 className="mb-4 text-4xl font-bold text-zinc-200">
                     {isLogin ? "Welcome back!" : "Join RigSmith!"}
@@ -53,6 +41,7 @@ export default function WelcomePanel({isLogin}) {
                         : "Create your account and start building your dream setup with Us!"
                     }
                 </p>
+                
             </div>
         </div>
     );

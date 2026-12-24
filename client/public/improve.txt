@@ -2,17 +2,7 @@
 - Build the page for mobile responsiveness.
 - After pressing "View All notifs" what should happen? Build a separate page for it to show all notifs OR expand the notifs side bar page to fit the entire viewport.
 - Add a currency converter for the parsed inventory check coming from PPP upon matching since our storefront will entirely be Indian-based.
-
-## Future fixes (Low Priority):
-- Add the nebula animation as bg for the entire website. (Sources: Namespace BPIT website, https://pixabay.com/videos/nebula-gas-galaxy-space-25047/)
-- Logo loading animation has a blend of both cyan and orange for outline-animation.
-- Add images for Case filter in inventory.
+- Dynamic Profile Card (Replace the hardcoded order/build/wishlist counts and membership date).
 
 ## Current:
-- Customer Portal is nearly completed and Admin Portal needs polish, Supplier Portal is DUE.
-- (Concept Learning space chat linked) If I add an item to Cart from Wishlist; that item should be deleted from the wishlist and successfully added to cart + Also check for customisations getting loaded successfully.
 - Have Profile Settings import data from User Authentication API
-
-- (Medium) -> Admin workflows (Verify form validation, filtering, pagination, empty states, and error handling across pages).
-- (Low) -> Supplier pagination (A known limitation, but probably fine for a small demonstration dataset).
-- (Later) -> Dynamic Profile Card (Replace the hardcoded order/build/wishlist counts and membership date).

@@ -74,7 +74,7 @@ export default function AuthForm ({isLogin, setIsLogin}) {
     return (
         <form onSubmit={handleSubmit} className="
             flex flex-col justify-center \
-            bg-[#121722]
+            backdrop-blur-sm
             px-8 py-14
             md:px-14"
         >
