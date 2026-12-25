@@ -1,233 +1,74 @@
 # RigSmith
 
-### Build Smarter.
+**Build smarter.** A MERN stack store for a PC retailer: browse components and pre-built PCs, order them, and manage the business from an admin panel.
 
-RigSmith is a MERN stack application for PC retailers that brings together inventory management, pre-built PC browsing, shopping, order processing, and customer order tracking in one platform.
+**Live demo:** https://rigsmith-blush.vercel.app
 
-Built as a portfolio project and internship assessment, RigSmith focuses on practical full-stack development, reusable React components, REST APIs, authentication, role-based access control, and database-backed workflows.
-
----
+> This is a portfolio project. No payment is taken and nothing is shipped. The backend runs on a free plan, so the first request may take about a minute.
 
 ## Features
 
-### Customer Portal
+**Customers**
+- Browse featured builds and search components by category
+- Cart and wishlist saved to your account
+- Checkout with delivery or free pickup, with GST and shipping calculated on the server
+- Order history and order details
+- Import a parts list copied from PCPartPicker and match it against inventory (experimental, no compatibility checks)
 
-- **Interactive Dashboard** — Browse featured PCs and discover available components.
-- **Featured Builds** — Explore pre-configured PC builds and their specifications.
-- **Build Details** — View build components, pricing, and configuration details.
-- **Component Inventory** — Browse available PC components with category filters and search.
-- **Persistent Shopping Cart** — Add inventory items and pre-built PCs to the cart.
-- **Wishlist** — Save favorite components and builds.
-- **Checkout** — Place orders with delivery or pickup details.
-- **Order History** — View previous orders and their current statuses.
-- **Order Tracking** — Inspect individual orders and their status timelines.
-- **Account Settings** — Manage account and session-related settings.
+**Admins**
+- Dashboard and reports
+- Manage inventory, categories, suppliers, customers and orders
 
-### Authentication & Security
+**Security**
+- Argon2 password hashing and JWT authentication
+- Role-based access control checked on the server
+- Rate limiting, Helmet and a CORS allow-list
 
-- User registration and login.
-- Argon2id password hashing.
-- JWT-based authentication.
-- Protected frontend routes.
-- Backend authentication middleware.
-- Role-based access control for customers, partners, and administrators.
-- Server-side role verification using the current database user role.
+## Tech stack
 
-### Inventory & Order Processing
+| Layer | Tools |
+|---|---|
+| Frontend | React, Vite, React Router, Tailwind CSS, Zustand |
+| Backend | Node.js, Express, Mongoose |
+| Database | MongoDB Atlas |
+| Hosting | Vercel (client), Render (API) |
 
-- MongoDB-backed inventory and pre-built PC data.
-- Component categories, search, and filtering.
-- Inventory stock validation during order creation.
-- Automatic inventory deduction when orders are placed.
-- Order records with unique order numbers.
-- Persistent order history and detailed order views.
-- Backend APIs for cart, wishlist, builds, authentication, and orders.
+## Run locally
 
-### Experimental: Custom PC Build Import
-
-- Import a PCPartPicker component list using copied text.
-- Parse component names, quantities, and source prices.
-- Match imported components against RigSmith inventory.
-- Identify unavailable components.
-- Display matching inventory and stock information.
-
-**Limitations:** This is an experimental feature. Hardware compatibility is not automatically validated, currency conversion is not yet implemented, and imported prices are reference prices rather than guaranteed local retail prices.
-
-### Admin Portal
-
-The Admin Portal is under development. Planned functionality includes inventory administration, supplier management, customer management, order administration, and basic operational reports.
-
----
-
-## Tech Stack
-
-### Frontend
-
-- React
-- Vite
-- React Router DOM
-- Tailwind CSS
-- Zustand
-- Lucide React
-- React Hot Toast
-
-### Backend
-
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
-- JSON Web Tokens (JWT)
-- Argon2
-- REST APIs
-
-### Development Tools
-
-- Git and GitHub
-- Postman or browser-based API testing alternatives
-- MongoDB Compass
-- npm
-
----
-
-## Project Structure
-
-```text
-RigSmith/
-├── client/
-│   ├── public/
-│   │   ├── images/
-│   │   │   └── inventory/
-│   │   └── Improvements/
-│   └── src/
-│       ├── assets/
-│       ├── components/
-│       │   ├── common/
-│       │   ├── dashboard/
-│       │   │   ├── FeaturedBuilds/
-│       │   │   ├── ImportBuild/
-│       │   │   └── RecentOrders/
-│       │   └── layout/
-│       ├── pages/
-│       │   ├── Auth/
-│       │   ├── Checkout/
-│       │   └── user/
-│       │       ├── FeaturedBuilds/
-│       │       ├── Inventory/
-│       │       ├── orders/
-│       │       ├── Settings/
-│       │       ├── ViewBuild/
-│       │       ├── Wishlist/
-│       │       ├── CustomBuildResults.jsx
-│       │       ├── Dashboard.jsx
-│       │       ├── Orders.jsx
-│       │       └── SavedBuilds.jsx
-│       ├── routes/
-│       └── store/
-│
-└── server/
-    ├── config/
-    ├── middleware/
-    ├── models/
-    ├── routes/
-    ├── services/
-    │   └── pcpartpicker/
-    ├── tests/
-    ├── server.js
-    └── package.json
-```
-
-*Note: This is a high-level representation of the current structure. Individual files and subdirectories may change during development.*
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js and npm
-- A MongoDB Atlas cluster or another compatible MongoDB deployment
-- Git
-
-### 1. Clone the repository
+You need Node.js 22 and a MongoDB Atlas database (or a local replica set, because checkout uses transactions).
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/KrishGuptaXO/RigSmith.git
 cd RigSmith
 ```
 
-Replace `<repository-url>` with your Git repository URL.
-
-### 2. Install frontend dependencies
-
-```bash
-cd client
-npm install
-```
-
-### 3. Install backend dependencies
-
-Open another terminal from the project root:
+**Backend:** copy `server/.env.example` to `server/.env` and fill in the values.
 
 ```bash
 cd server
 npm install
-```
-
-### 4. Configure environment variables
-
-Create a `.env` file inside the `server/` directory.
-
-Configure the required values using the variable names expected by the existing backend configuration. A typical setup includes:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_long_random_secret_32_chars_or_more
-CLIENT_URL=http://localhost:5173
-```
-
-See server/.env.example for all variables.
-
-**Security:** Never commit `.env` files, database credentials, or JWT secrets to Git.
-
-### 5. Start the backend
-
-From the `server/` directory, run the development script defined in `server/package.json`. If it is configured as `dev`, use:
-
-```bash
 npm run dev
 ```
 
-### 6. Start the frontend
+On an **empty database only**, run `npm run seed` and then `npm run seed:builds`. Seeding deletes existing inventory.
 
-From the `client/` directory, run:
+**Frontend:** in a second terminal:
 
 ```bash
+cd client
+npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite in the terminal.
+**Tests:** run `npm test` in `server`.
 
-Keep both development servers running while using the application.
+## Roadmap
 
----
-
-## Future Possibilities
-
-- Native PC build configurator
-- Hardware compatibility checking
-- Intelligent component recommendations
-- Price history and comparison
-- Notifications and email integration
-- Advanced analytics
-
-These are potential extensions, not commitments for the current MVP.
-
----
+- Better mobile layout
+- Supplier portal
+- Editable profile and saved addresses
+- Hardware compatibility checks
 
 ## Author
 
 **Krish Gupta**
-
-RigSmith is developed as a MERN stack portfolio project, with an emphasis on full-stack engineering, practical application architecture, and real-world business workflows.
